@@ -1,0 +1,55 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/students",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.10.122.60",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/students",
+      "UpstreamHttpMethod": [ "GET", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/students/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.10.122.60",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/students/{id}",
+      "UpstreamHttpMethod": [ "GET","PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/department",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.10.120.154",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/department",
+      "UpstreamHttpMethod": [ "GET","POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/department/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "10.10.120.154",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/department/{id}",
+      "UpstreamHttpMethod": [ "GET", "PUT","DELETE" ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5262"
+  }
+}
